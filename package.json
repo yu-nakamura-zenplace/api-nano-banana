@@ -1,0 +1,33 @@
+{
+  "name": "api-nano-banana",
+  "version": "0.1.0",
+  "description": "AI-powered generation module using Google Gemini",
+  "module": "src/index.ts",
+  "main": "src/index.ts",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./services": "./src/services/index.ts",
+    "./types": "./src/types/index.ts"
+  },
+  "bin": {
+    "nano-banana": "src/cli.ts"
+  },
+  "scripts": {
+    "cli": "bun run src/cli.ts",
+    "generate": "bun run src/cli.ts generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24.10.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "mime": "^4.1.0"
+  }
+}
